@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpeakUp — English for Vietnamese Professionals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --jade: #00856A;
+    --jade-light: #E6F5F1;
+    --jade-dark: #005A47;
+    --gold: #D4A017;
+    --gold-light: #FDF6E3;
+    --ink: #1A1A2E;
+    --ink-soft: #2E3250;
+    --mist: #F7F8FC;
+    --slate: #6B7280;
+    --border: rgba(0,0,0,0.08);
+    --white: #FFFFFF;
+    --danger: #E24B4A;
+    --success: #1D9E75;
+    --warn: #BA7517;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--mist);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 64px;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 900;
+    color: var(--jade);
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--slate); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--jade); }
+  .nav-cta {
+    background: var(--jade); color: white;
+    border: none; padding: 0.5rem 1.25rem;
+    border-radius: 100px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600; font-size: 0.88rem;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .nav-cta:hover { background: var(--jade-dark); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 80px 2.5rem 0;
+    max-width: 1200px; margin: 0 auto;
+    gap: 4rem;
+  }
+  .hero-left { padding-top: 2rem; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--jade-light); color: var(--jade-dark);
+    padding: 5px 14px; border-radius: 100px;
+    font-size: 0.8rem; font-weight: 600;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(0,133,106,0.2);
+    animation: fadeDown 0.6s ease both;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    font-weight: 900; line-height: 1.08;
+    letter-spacing: -1px;
+    margin-bottom: 1.25rem;
+    animation: fadeDown 0.6s 0.1s ease both;
+  }
+  .hero h1 em { color: var(--jade); font-style: normal; }
+  .hero p {
+    font-size: 1.08rem; color: var(--slate);
+    line-height: 1.7; max-width: 480px;
+    margin-bottom: 2rem;
+    animation: fadeDown 0.6s 0.2s ease both;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeDown 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--jade); color: white;
+    border: none; padding: 0.85rem 2rem;
+    border-radius: 100px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600; font-size: 1rem;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(0,133,106,0.3);
+  }
+  .btn-primary:hover { background: var(--jade-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,133,106,0.35); }
+  .btn-outline {
+    background: transparent; color: var(--ink);
+    border: 1.5px solid var(--border); padding: 0.85rem 2rem;
+    border-radius: 100px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600; font-size: 1rem;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--jade); color: var(--jade); background: var(--jade-light); }
+
+  .hero-stats {
+    display: flex; gap: 2rem; margin-top: 2.5rem;
+    animation: fadeDown 0.6s 0.4s ease both;
+  }
+  .stat-item { display: flex; flex-direction: column; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--jade); }
+  .stat-label { font-size: 0.78rem; color: var(--slate); font-weight: 500; }
+
+  /* Hero right - app preview */
+  .hero-visual {
+    animation: fadeLeft 0.8s 0.2s ease both;
+    position: relative;
+  }
+  .app-card {
+    background: white;
+    border-radius: 24px;
+    padding: 1.5rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1), 0 4px 16px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+  }
+  .app-card-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--jade), var(--jade-dark));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .app-card-header h4 { font-size: 0.95rem; font-weight: 600; }
+  .app-card-header p { font-size: 0.78rem; color: var(--slate); }
+  .scenario-pill {
+    background: var(--gold-light); color: var(--warn);
+    padding: 3px 10px; border-radius: 100px;
+    font-size: 0.72rem; font-weight: 600;
+    border: 1px solid rgba(212,160,23,0.25);
+    margin-left: auto;
+  }
+
+  .chat-bubble {
+    display: flex; gap: 10px; margin-bottom: 12px; align-items: flex-start;
+  }
+  .chat-bubble.user { flex-direction: row-reverse; }
+  .bubble-avatar {
+    width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+    background: var(--jade-light); color: var(--jade-dark);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 700;
+  }
+  .bubble-avatar.ai { background: var(--jade); color: white; font-size: 0.65rem; }
+  .bubble-text {
+    background: var(--mist); padding: 10px 14px;
+    border-radius: 16px 16px 16px 4px;
+    font-size: 0.85rem; line-height: 1.5; max-width: 75%;
+    border: 1px solid var(--border);
+  }
+  .chat-bubble.user .bubble-text {
+    background: var(--jade); color: white;
+    border-radius: 16px 16px 4px 16px;
+    border: none;
+  }
+  .feedback-row {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-top: 1rem;
+    padding-top: 1rem; border-top: 1px solid var(--border);
+  }
+  .feedback-tag {
+    font-size: 0.75rem; padding: 4px 10px; border-radius: 100px; font-weight: 500;
+  }
+  .tag-good { background: #EAF5F0; color: var(--success); border: 1px solid rgba(29,158,117,0.2); }
+  .tag-improve { background: #FEF3EE; color: #C9552B; border: 1px solid rgba(201,85,43,0.2); }
+
+  /* Floating cards */
+  .float-card {
+    position: absolute;
+    background: white; border-radius: 16px; padding: 12px 16px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    border: 1px solid var(--border);
+    font-size: 0.82rem;
+  }
+  .float-card.left {
+    left: -60px; bottom: 80px;
+    animation: floatCard 3s ease-in-out infinite;
+  }
+  .float-card.top-right {
+    right: -40px; top: 40px;
+    animation: floatCard 3s 1s ease-in-out infinite;
+  }
+  .fc-label { font-size: 0.7rem; color: var(--slate); margin-bottom: 2px; }
+  .fc-value { font-weight: 700; color: var(--jade); font-size: 1.1rem; }
+  .stars { color: var(--gold); font-size: 0.9rem; }
+
+  /* SECTIONS */
+  section { max-width: 1200px; margin: 0 auto; padding: 5rem 2.5rem; }
+
+  .section-tag {
+    text-transform: uppercase; letter-spacing: 2px;
+    font-size: 0.72rem; font-weight: 700; color: var(--jade);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 900; line-height: 1.15;
+    letter-spacing: -0.5px;
+    margin-bottom: 1rem;
+  }
+  .section-sub { color: var(--slate); font-size: 1rem; line-height: 1.7; max-width: 560px; }
+
+  /* SCENARIOS GRID */
+  .scenarios-header { text-align: center; margin-bottom: 3rem; }
+  .scenarios-header .section-sub { margin: 0 auto; }
+  .scenarios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+  }
+  .scenario-card {
+    background: white; border-radius: 20px; padding: 1.5rem;
+    border: 1px solid var(--border);
+    cursor: pointer; transition: all 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .scenario-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--jade); transform: scaleX(0); transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .scenario-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); border-color: rgba(0,133,106,0.2); }
+  .scenario-card:hover::before { transform: scaleX(1); }
+  .sc-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 1rem;
+  }
+  .sc-icon.teal { background: var(--jade-light); }
+  .sc-icon.gold { background: var(--gold-light); }
+  .sc-icon.blue { background: #E6F1FB; }
+  .sc-icon.pink { background: #FBEAF0; }
+  .scenario-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; }
+  .scenario-card p { font-size: 0.83rem; color: var(--slate); line-height: 1.5; margin-bottom: 1rem; }
+  .sc-footer { display: flex; align-items: center; justify-content: space-between; }
+  .sc-level {
+    font-size: 0.72rem; font-weight: 600; padding: 3px 10px; border-radius: 100px;
+  }
+  .level-beg { background: var(--jade-light); color: var(--jade-dark); }
+  .level-int { background: var(--gold-light); color: var(--warn); }
+  .level-adv { background: #FCEBEB; color: #A32D2D; }
+  .sc-arrow { color: var(--slate); transition: color 0.2s, transform 0.2s; }
+  .scenario-card:hover .sc-arrow { color: var(--jade); transform: translateX(3px); }
+
+  /* PRACTICE AREA */
+  .practice-section { background: white; border-radius: 32px; padding: 3rem; margin: 0 2.5rem; border: 1px solid var(--border); }
+  .practice-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .practice-info { }
+  .scenario-selector {
+    display: flex; gap: 8px; flex-wrap: wrap; margin: 1.5rem 0;
+  }
+  .scen-btn {
+    padding: 7px 16px; border-radius: 100px;
+    border: 1.5px solid var(--border);
+    background: transparent; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 500;
+    color: var(--slate); transition: all 0.2s;
+  }
+  .scen-btn.active { background: var(--jade); color: white; border-color: var(--jade); }
+  .scen-btn:hover:not(.active) { border-color: var(--jade); color: var(--jade); }
+
+  .prompt-box {
+    background: var(--mist); border-radius: 16px; padding: 1.25rem;
+    border: 1px solid var(--border); margin-bottom: 1.5rem;
+  }
+  .prompt-label { font-size: 0.75rem; font-weight: 600; color: var(--slate); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; }
+  .prompt-text { font-size: 0.95rem; line-height: 1.6; }
+  .prompt-tip { font-size: 0.8rem; color: var(--jade-dark); margin-top: 0.75rem; font-style: italic; }
+
+  /* Chat interface */
+  .chat-interface { display: flex; flex-direction: column; height: 480px; }
+  .chat-messages {
+    flex: 1; overflow-y: auto; padding: 1rem;
+    background: var(--mist); border-radius: 16px 16px 0 0;
+    border: 1px solid var(--border); border-bottom: none;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .chat-messages::-webkit-scrollbar { width: 4px; }
+  .chat-messages::-webkit-scrollbar-track { background: transparent; }
+  .chat-messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  .msg { max-width: 80%; }
+  .msg.ai { align-self: flex-start; }
+  .msg.user { align-self: flex-end; }
+  .msg-bubble {
+    padding: 10px 14px; border-radius: 16px;
+    font-size: 0.88rem; line-height: 1.55;
+  }
+  .msg.ai .msg-bubble { background: white; border: 1px solid var(--border); border-radius: 4px 16px 16px 16px; }
+  .msg.user .msg-bubble { background: var(--jade); color: white; border-radius: 16px 4px 16px 16px; }
+  .msg-name { font-size: 0.7rem; color: var(--slate); margin-bottom: 4px; font-weight: 600; }
+  .msg.user .msg-name { text-align: right; }
+  .feedback-bubble {
+    background: #FFF8E6; border: 1px solid rgba(212,160,23,0.3);
+    border-radius: 12px; padding: 10px 14px;
+    font-size: 0.8rem; line-height: 1.5;
+    margin-top: 4px; color: var(--ink-soft);
+  }
+  .feedback-bubble strong { color: var(--warn); }
+
+  .chat-input-area {
+    display: flex; gap: 8px; padding: 12px;
+    background: white; border: 1px solid var(--border);
+    border-radius: 0 0 16px 16px;
+  }
+  .chat-input {
+    flex: 1; padding: 10px 14px; border-radius: 100px;
+    border: 1.5px solid var(--border);
+    font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+    outline: none; transition: border-color 0.2s; resize: none;
+    height: 42px; line-height: 1.4;
+  }
+  .chat-input:focus { border-color: var(--jade); }
+  .send-btn {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--jade); border: none; cursor: pointer;
+    color: white; font-size: 1rem; transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .send-btn:hover { background: var(--jade-dark); transform: scale(1.05); }
+  .mic-btn {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--jade-light); border: none; cursor: pointer;
+    color: var(--jade); font-size: 1rem; transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .mic-btn:hover { background: var(--jade); color: white; }
+  .mic-btn.recording { background: var(--danger); color: white; animation: pulse 1s infinite; }
+
+  /* TIPS SECTION */
+  .tips-bg { background: var(--ink); padding: 5rem 0; }
+  .tips-inner { max-width: 1200px; margin: 0 auto; padding: 0 2.5rem; }
+  .tips-header { color: white; margin-bottom: 3rem; }
+  .tips-header .section-tag { color: var(--gold); }
+  .tips-header .section-title { color: white; }
+  .tips-header .section-sub { color: rgba(255,255,255,0.6); }
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .tip-card {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px; padding: 1.5rem; transition: all 0.25s;
+  }
+  .tip-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-3px); }
+  .tip-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--jade); margin-bottom: 0.75rem; }
+  .tip-card h3 { color: white; font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .tip-card p { color: rgba(255,255,255,0.6); font-size: 0.85rem; line-height: 1.6; }
+
+  /* COMMON MISTAKES */
+  .mistakes-section { background: white; border-radius: 32px; margin: 0 2.5rem; padding: 3rem; border: 1px solid var(--border); }
+  .mistakes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2rem; }
+  .mistake-card { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); }
+  .mistake-card-header { padding: 0.75rem 1.25rem; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+  .mistake-card-header.wrong { background: #FCEBEB; color: #A32D2D; }
+  .mistake-card-header.right { background: var(--jade-light); color: var(--jade-dark); }
+  .mistake-card-body { padding: 1rem 1.25rem; background: var(--mist); }
+  .mistake-phrase { font-size: 1rem; font-weight: 500; margin-bottom: 0.4rem; }
+  .mistake-note { font-size: 0.8rem; color: var(--slate); line-height: 1.5; }
+
+  /* PROGRESS */
+  .progress-section { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .progress-cards { display: flex; flex-direction: column; gap: 1rem; }
+  .prog-card {
+    background: white; border-radius: 16px; padding: 1.25rem;
+    border: 1px solid var(--border); display: flex; align-items: center; gap: 1rem;
+  }
+  .prog-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--jade-light); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+  .prog-bar-wrap { flex: 1; }
+  .prog-label { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .prog-name { font-size: 0.85rem; font-weight: 600; }
+  .prog-pct { font-size: 0.85rem; font-weight: 700; color: var(--jade); }
+  .prog-bar { height: 6px; background: var(--mist); border-radius: 100px; overflow: hidden; }
+  .prog-fill { height: 100%; background: var(--jade); border-radius: 100px; transition: width 1.5s ease; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink); color: rgba(255,255,255,0.5);
+    padding: 3rem 2.5rem; text-align: center;
+    font-size: 0.85rem;
+  }
+  footer .logo { color: white; font-size: 1.2rem; display: inline-block; margin-bottom: 0.75rem; }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(26,26,46,0.7); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white; border-radius: 28px; padding: 2rem;
+    max-width: 520px; width: 90%; position: relative;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.2);
+    animation: modalIn 0.3s ease;
+  }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem;
+    width: 32px; height: 32px; border-radius: 50%;
+    border: none; background: var(--mist); cursor: pointer;
+    font-size: 1.1rem; display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .modal-close:hover { background: #eee; }
+  .modal h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .modal p { color: var(--slate); font-size: 0.9rem; margin-bottom: 1.5rem; line-height: 1.6; }
+
+  /* LOADING */
+  .loading-dots span {
+    display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--slate); margin: 0 2px;
+    animation: dotBounce 1.4s ease-in-out infinite;
+  }
+  .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeLeft { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes floatCard { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes modalIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+  @keyframes dotBounce { 0%, 80%, 100% { transform: scale(0.7); opacity: 0.5; } 40% { transform: scale(1); opacity: 1; } }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(226,75,74,0.4); } 50% { box-shadow: 0 0 0 8px rgba(226,75,74,0); } }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .fade-in { animation: fadeIn 0.4s ease both; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding: 100px 1.5rem 2rem; gap: 2rem; }
+    .hero-visual { display: none; }
+    .practice-layout { grid-template-columns: 1fr; }
+    .progress-section { grid-template-columns: 1fr; }
+    .mistakes-grid { grid-template-columns: 1fr; }
+    section { padding: 3rem 1.5rem; }
+    .practice-section, .mistakes-section { margin: 0 1.5rem; padding: 2rem; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Speak<span>Up</span></div>
+  <ul class="nav-links">
+    <li><a href="#scenarios">Kịch bản</a></li>
+    <li><a href="#practice">Luyện tập</a></li>
+    <li><a href="#tips">Mẹo hay</a></li>
+    <li><a href="#mistakes">Lỗi thường gặp</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openModal()">Bắt đầu ngay →</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="badge">🇻🇳 Dành riêng cho người Việt</div>
+    <h1>Tự tin nói <em>tiếng Anh</em> tại nơi làm việc</h1>
+    <p>Luyện tập các tình huống thực tế: họp hành, thuyết trình, email, và giao tiếp với đồng nghiệp quốc tế. AI Coach phân tích và giúp bạn tiến bộ mỗi ngày.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('practice').scrollIntoView({behavior:'smooth'})">Luyện tập ngay ✦</button>
+      <button class="btn-outline" onclick="document.getElementById('scenarios').scrollIntoView({behavior:'smooth'})">Xem kịch bản</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-num">50+</span><span class="stat-label">Kịch bản thực tế</span></div>
+      <div class="stat-item"><span class="stat-num">AI</span><span class="stat-label">Phản hồi tức thì</span></div>
+      <div class="stat-item"><span class="stat-num">100%</span><span class="stat-label">Miễn phí</span></div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div style="position: relative; padding: 20px;">
+      <div class="app-card">
+        <div class="app-card-header">
+          <div class="avatar">🤖</div>
+          <div>
+            <h4>AI English Coach</h4>
+            <p>Online • Sẵn sàng luyện tập</p>
+          </div>
+          <div class="scenario-pill">Họp nhóm</div>
+        </div>
+        <div class="chat-bubble">
+          <div class="bubble-avatar ai">AI</div>
+          <div class="bubble-text">Good morning! Let's practice for your team meeting. Can you introduce yourself and your role?</div>
+        </div>
+        <div class="chat-bubble user">
+          <div class="bubble-text">Good morning! My name is Minh and I am working as a software engineer in the backend team.</div>
+          <div class="bubble-avatar">MN</div>
+        </div>
+        <div class="chat-bubble">
+          <div class="bubble-avatar ai">AI</div>
+          <div class="bubble-text">Great start! Small tip: use "I work as" instead of "I am working as" for job roles. Very natural overall!</div>
+        </div>
+        <div class="feedback-row">
+          <span class="feedback-tag tag-good">✓ Phát âm tốt</span>
+          <span class="feedback-tag tag-good">✓ Tự nhiên</span>
+          <span class="feedback-tag tag-improve">⚡ Thì động từ</span>
+        </div>
+      </div>
+
+      <div class="float-card left">
+        <div class="fc-label">Điểm hôm nay</div>
+        <div class="fc-value">87/100</div>
+        <div class="stars">★★★★☆</div>
+      </div>
+      <div class="float-card top-right">
+        <div class="fc-label">Chuỗi ngày học</div>
+        <div class="fc-value">🔥 12 ngày</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCENARIOS -->
+<section id="scenarios">
+  <div class="scenarios-header">
+    <div class="section-tag">Kịch bản luyện tập</div>
+    <h2 class="section-title">Tình huống thực tế tại công sở</h2>
+    <p class="section-sub">Mỗi kịch bản được thiết kế từ những tình huống giao tiếp phổ biến nhất của nhân viên Việt Nam khi làm việc trong môi trường quốc tế.</p>
+  </div>
+  <div class="scenarios-grid">
+    <div class="scenario-card" onclick="selectScenario('meeting')">
+      <div class="sc-icon teal">🤝</div>
+      <h3>Họp nhóm & Thuyết trình</h3>
+      <p>Trình bày ý kiến, đặt câu hỏi, và tham gia thảo luận trong cuộc họp bằng tiếng Anh một cách tự tin.</p>
+      <div class="sc-footer">
+        <span class="sc-level level-beg">Cơ bản</span>
+        <span class="sc-arrow">→</span>
+      </div>
+    </div>
+    <div class="scenario-card" onclick="selectScenario('email')">
+      <div class="sc-icon gold">📧</div>
+      <h3>Viết & Nói về Email</h3>
+      <p>Học cách thảo luận nội dung email, giải thích yêu cầu và follow-up một cách chuyên nghiệp.</p>
+      <div class="sc-footer">
+        <span class="sc-level level-beg">Cơ bản</span>
+        <span class="sc-arrow">→</span>
+      </div>
+    </div>
+    <div class="scenario-card" onclick="selectScenario('smalltalk')">
+      <div class="sc-icon blue">☕</div>
+      <h3>Small Talk & Giao lưu</h3>
+      <p>Trò chuyện tự nhiên với đồng nghiệp quốc tế: thời tiết, cuối tuần, sở thích, văn hóa.</p>
+      <div class="sc-footer">
+        <span class="sc-level level-int">Trung cấp</span>
+        <span class="sc-arrow">→</span>
+      </div>
+    </div>
+    <div class="scenario-card" onclick="selectScenario('negotiation')">
+      <div class="sc-icon pink">💼</div>
+      <h3>Đàm phán & Phản biện</h3>
+      <p>Bảo vệ ý kiến, đưa ra đề xuất và thương lượng với đối tác hoặc khách hàng nước ngoài.</p>
+      <div class="sc-footer">
+        <span class="sc-level level-adv">Nâng cao</span>
+        <span class="sc-arrow">→</span>
+      </div>
+    </div>
+    <div class="scenario-card" onclick="selectScenario('interview')">
+      <div class="sc-icon teal">🎯</div>
+      <h3>Phỏng vấn tiếng Anh</h3>
+      <p>Luyện trả lời câu hỏi phỏng vấn, giới thiệu bản thân và nói về kinh nghiệm làm việc.</p>
+      <div class="sc-footer">
+        <span class="sc-level level-int">Trung cấp</span>
+        <span class="sc-arrow">→</span>
+      </div>
+    </div>
+    <div class="scenario-card" onclick="selectScenario('client')">
+      <div class="sc-icon gold">🌏</div>
+      <h3>Gặp gỡ Khách hàng</h3>
+      <p>Tiếp đón, giới thiệu sản phẩm/dịch vụ và xử lý yêu cầu từ khách hàng quốc tế.</p>
+      <div class="sc-footer">
+        <span class="sc-level level-adv">Nâng cao</span>
+        <span class="sc-arrow">→</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRACTICE AREA -->
+<div id="practice" style="padding: 0 0 5rem;">
+  <div class="practice-section">
+    <div class="practice-layout">
+      <div class="practice-info">
+        <div class="section-tag">AI Practice Room</div>
+        <h2 class="section-title" style="font-size: 1.8rem;">Luyện tập với AI Coach</h2>
+        <p style="color: var(--slate); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.5rem;">Chọn kịch bản, đọc tình huống rồi trả lời bằng tiếng Anh. AI sẽ phản hồi ngay và chỉ ra cách nói tự nhiên hơn.</p>
+
+        <div class="scenario-selector">
+          <button class="scen-btn active" onclick="switchScenario('meeting', this)">🤝 Họp nhóm</button>
+          <button class="scen-btn" onclick="switchScenario('smalltalk', this)">☕ Small Talk</button>
+          <button class="scen-btn" onclick="switchScenario('interview', this)">🎯 Phỏng vấn</button>
+          <button class="scen-btn" onclick="switchScenario('client', this)">🌏 Khách hàng</button>
+        </div>
+
+        <div class="prompt-box" id="scenarioPrompt">
+          <div class="prompt-label">📋 Tình huống</div>
+          <div class="prompt-text" id="promptText">Bạn đang tham gia cuộc họp online với team quốc tế. Quản lý của bạn vừa hỏi: <strong>"Can you give us a quick update on your project progress?"</strong></div>
+          <div class="prompt-tip" id="promptTip">💡 Gợi ý: Đề cập đến tiến độ hiện tại, những gì đã hoàn thành, và bước tiếp theo.</div>
+        </div>
+
+        <div style="background: var(--jade-light); border-radius: 12px; padding: 1rem; border: 1px solid rgba(0,133,106,0.15);">
+          <div style="font-size: 0.78rem; font-weight: 700; color: var(--jade-dark); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 1px;">🇻🇳 Lỗi người Việt thường gặp trong tình huống này</div>
+          <div style="font-size: 0.82rem; color: var(--ink-soft); line-height: 1.6;" id="commonError">
+            ❌ "I am doing the project about 70 percent" → Cách dùng "about" sai vị trí<br>
+            ✅ "The project is about 70% complete" → Câu chuẩn hơn
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="chat-interface">
+          <div class="chat-messages" id="chatMessages">
+            <div class="msg ai fade-in">
+              <div class="msg-name">AI Coach</div>
+              <div class="msg-bubble">Xin chào! 👋 Tôi là AI English Coach. Chúng ta sẽ luyện tập tình huống <strong>Họp nhóm</strong> hôm nay.<br><br>Hãy trả lời câu hỏi bên trái bằng tiếng Anh nhé. Đừng lo nếu chưa hoàn hảo — tôi sẽ giúp bạn cải thiện!</div>
+            </div>
+          </div>
+          <div class="chat-input-area">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Nhập câu trả lời tiếng Anh của bạn..." onkeypress="handleKey(event)">
+            <button class="mic-btn" id="micBtn" onclick="toggleMic()" title="Nói bằng giọng nói">🎤</button>
+            <button class="send-btn" onclick="sendMessage()">➤</button>
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; margin-top: 10px; justify-content: flex-end;">
+          <button onclick="resetChat()" style="background: none; border: 1px solid var(--border); border-radius: 100px; padding: 6px 14px; font-size: 0.78rem; cursor: pointer; font-family: 'DM Sans', sans-serif; color: var(--slate); transition: all 0.2s;" onmouseover="this.style.borderColor='var(--jade)'; this.style.color='var(--jade)';" onmouseout="this.style.borderColor='var(--border)'; this.style.color='var(--slate)';">↺ Bắt đầu lại</button>
+          <button onclick="nextScenario()" style="background: var(--jade); border: none; border-radius: 100px; padding: 6px 14px; font-size: 0.78rem; cursor: pointer; font-family: 'DM Sans', sans-serif; color: white; font-weight: 600; transition: all 0.2s;" onmouseover="this.style.background='var(--jade-dark)'" onmouseout="this.style.background='var(--jade)'">Tình huống mới →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TIPS -->
+<div class="tips-bg" id="tips">
+  <div class="tips-inner">
+    <div class="tips-header">
+      <div class="section-tag">Mẹo hay</div>
+      <h2 class="section-title">Bí quyết nói tiếng Anh tự nhiên</h2>
+      <p class="section-sub">Những thủ thuật đơn giản giúp bạn nghe chuyên nghiệp hơn ngay lập tức</p>
+    </div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-num">01</div>
+        <h3>Dùng "Filler Phrases" thông minh</h3>
+        <p>Thay vì im lặng hoặc nói "ừm", hãy dùng: <em>"That's a great question..."</em>, <em>"Let me think about that..."</em>, <em>"What I mean is..."</em></p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">02</div>
+        <h3>Nói thẳng, bỏ câu dài</h3>
+        <p>Người Việt hay bắt đầu dài dòng. Hãy đi thẳng vào điểm chính: <em>"The issue is..."</em>, <em>"My recommendation is..."</em></p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">03</div>
+        <h3>Dùng số liệu cụ thể</h3>
+        <p>Thay vì "many users", hãy nói "over 500 users". Con số cụ thể giúp bạn nghe chuyên nghiệp và rõ ràng hơn.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">04</div>
+        <h3>Hỏi để làm rõ</h3>
+        <p>Không hiểu? Đừng im lặng! Hỏi: <em>"Could you clarify what you mean by...?"</em> hoặc <em>"Just to make sure I understand..."</em></p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">05</div>
+        <h3>Luyện phát âm 3 âm khó</h3>
+        <p>Người Việt thường khó: <strong>TH</strong> (think/the), <strong>R</strong> (really), <strong>V/F</strong> (very/feel). Luyện 5 phút mỗi ngày sẽ tiến bộ rõ rệt.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">06</div>
+        <h3>Bắt đầu với "I think / I believe"</h3>
+        <p>Đưa ra ý kiến mà không sợ: <em>"I think we should..."</em>, <em>"In my opinion..."</em>, <em>"From my perspective..."</em> — nghe tự tin và chuyên nghiệp.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMMON MISTAKES -->
+<section id="mistakes" style="padding-top: 5rem; padding-bottom: 2rem;">
+  <div class="mistakes-section">
+    <div class="section-tag">Lỗi thường gặp</div>
+    <h2 class="section-title">Người Việt hay nói sai điều này</h2>
+    <p class="section-sub">Những lỗi ngữ pháp và cách dùng từ phổ biến nhất — và cách sửa chúng một lần cho xong.</p>
+
+    <div class="mistakes-grid">
+      <div class="mistake-card">
+        <div class="mistake-card-header wrong">❌ Sai</div>
+        <div class="mistake-card-body">
+          <div class="mistake-phrase">"I am agree with you."</div>
+          <div class="mistake-note">Không dùng "am" trước động từ thường như agree, know, like...</div>
+        </div>
+      </div>
+      <div class="mistake-card">
+        <div class="mistake-card-header right">✓ Đúng</div>
+        <div class="mistake-card-body">
+          <div class="mistake-phrase">"I agree with you."</div>
+          <div class="mistake-note">Chỉ cần nói thẳng: "I agree / I disagree / I understand"</div>
+        </div>
+      </div>
+
+      <div class="mistake-card">
+        <div class="mistake-card-header wrong">❌ Sai</div>
+        <div class="mistake-card-body">
+          <div class="mistake-phrase">"Can you explain more detail?"</div>
+          <div class="mistake-note">Thiếu giới từ "in" trước "detail"</div>
+        </div>
+      </div>
+      <div class="mistake-card">
+        <div class="mistake-card-header right">✓ Đúng</div>
+        <div class="mistake-card-body">
+          <div class="mistake-phrase">"Can you explain in more detail?"</div>
+          <div class="mistake-note">Hoặc: "Could you elaborate on that?"</div>
+        </div>
+      </div>
+
+      <div class="mistake-card">
+        <div class="mistake-card-header wrong">❌ Sai</div>
+        <div class="mistake-card-body">
+          <div class="mistake-phrase">"I will go to meet the customer tomorrow morning."</div>
+          <div class="mistake-note">Dài dòng không cần thiết</div>
+        </div>
+      </div>
+      <div class="mistake-card">
+        <div class="mistake-card-header right">✓ Đúng</div>
+        <div class="mistake-card-body">
+          <div class="mistake-phrase">"I'm meeting the customer tomorrow morning."</div>
+          <div class="mistake-note">Present continuous cho lịch đã lên kế hoạch — ngắn gọn hơn</div>
+        </div>
+      </div>
+
+      <div class="mistake-card">
+        <div class="mistake-card-header wrong">❌ Sai</div>
+        <div class="mistake-card-body">
+          <div class="mistake-phrase">"Please revert back to me."</div>
+          <div class="mistake-note">"Revert" đã có nghĩa "quay lại" rồi, "back" là thừa</div>
+        </div>
+      </div>
+      <div class="mistake-card">
+        <div class="mistake-card-header right">✓ Đúng</div>
+        <div class="mistake-card-body">
+          <div class="mistake-phrase">"Please get back to me." / "Please let me know."</div>
+          <div class="mistake-note">Cụm từ tự nhiên, thông dụng trong email và chat công việc</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRESS TRACKER -->
+<section>
+  <div class="progress-section">
+    <div>
+      <div class="section-tag">Theo dõi tiến bộ</div>
+      <h2 class="section-title">Tiến độ học của bạn</h2>
+      <p class="section-sub">Luyện tập đều đặn mỗi ngày — dù chỉ 15 phút — sẽ tạo ra sự khác biệt lớn sau 30 ngày.</p>
+      <div style="margin-top: 1.5rem; padding: 1.25rem; background: var(--jade-light); border-radius: 16px; border: 1px solid rgba(0,133,106,0.15);">
+        <div style="font-size: 0.8rem; font-weight: 600; color: var(--jade-dark); margin-bottom: 0.5rem;">🔥 Mục tiêu hôm nay</div>
+        <div style="font-size: 0.9rem; color: var(--ink-soft);">Hoàn thành 3 kịch bản luyện tập để giữ chuỗi ngày học liên tục!</div>
+        <div style="margin-top: 1rem;">
+          <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 6px; font-weight: 500;">
+            <span>Tiến độ hôm nay</span><span style="color: var(--jade);">1/3 hoàn thành</span>
+          </div>
+          <div style="height: 8px; background: white; border-radius: 100px; overflow: hidden;">
+            <div style="width: 33%; height: 100%; background: var(--jade); border-radius: 100px; transition: width 1s;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="progress-cards">
+      <div class="prog-card">
+        <div class="prog-icon">🤝</div>
+        <div class="prog-bar-wrap">
+          <div class="prog-label"><span class="prog-name">Họp nhóm & Thuyết trình</span><span class="prog-pct">72%</span></div>
+          <div class="prog-bar"><div class="prog-fill" style="width: 72%;"></div></div>
+        </div>
+      </div>
+      <div class="prog-card">
+        <div class="prog-icon">☕</div>
+        <div class="prog-bar-wrap">
+          <div class="prog-label"><span class="prog-name">Small Talk</span><span class="prog-pct">88%</span></div>
+          <div class="prog-bar"><div class="prog-fill" style="width: 88%;"></div></div>
+        </div>
+      </div>
+      <div class="prog-card">
+        <div class="prog-icon">🎯</div>
+        <div class="prog-bar-wrap">
+          <div class="prog-label"><span class="prog-name">Phỏng vấn</span><span class="prog-pct">45%</span></div>
+          <div class="prog-bar"><div class="prog-fill" style="width: 45%;"></div></div>
+        </div>
+      </div>
+      <div class="prog-card">
+        <div class="prog-icon">💼</div>
+        <div class="prog-bar-wrap">
+          <div class="prog-label"><span class="prog-name">Đàm phán</span><span class="prog-pct">30%</span></div>
+          <div class="prog-bar"><div class="prog-fill" style="width: 30%;"></div></div>
+        </div>
+      </div>
+      <div class="prog-card">
+        <div class="prog-icon">🌏</div>
+        <div class="prog-bar-wrap">
+          <div class="prog-label"><span class="prog-name">Khách hàng quốc tế</span><span class="prog-pct">60%</span></div>
+          <div class="prog-bar"><div class="prog-fill" style="width: 60%;"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">Speak<span style="color: var(--gold);">Up</span></div>
+  <p style="margin-top: 0.5rem;">Được tạo để giúp người Việt tự tin hơn trong môi trường làm việc quốc tế 🇻🇳</p>
+  <p style="margin-top: 0.5rem; font-size: 0.75rem;">Powered by AI • Hoàn toàn miễn phí</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2>Bắt đầu hành trình 🚀</h2>
+    <p>Chọn trình độ hiện tại của bạn để nhận lộ trình luyện tập phù hợp nhất.</p>
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <button onclick="startLevel('beginner')" style="padding: 1rem; border-radius: 12px; border: 2px solid var(--border); background: white; cursor: pointer; text-align: left; transition: all 0.2s; font-family: 'DM Sans', sans-serif;" onmouseover="this.style.borderColor='var(--jade)'; this.style.background='var(--jade-light)'" onmouseout="this.style.borderColor='var(--border)'; this.style.background='white'">
+        <div style="font-weight: 600; margin-bottom: 3px;">🌱 Mới bắt đầu</div>
+        <div style="font-size: 0.82rem; color: var(--slate);">Biết cơ bản nhưng chưa tự tin giao tiếp</div>
+      </button>
+      <button onclick="startLevel('intermediate')" style="padding: 1rem; border-radius: 12px; border: 2px solid var(--jade); background: var(--jade-light); cursor: pointer; text-align: left; transition: all 0.2s; font-family: 'DM Sans', sans-serif;" onmouseover="this.style.background='#d4ede8'" onmouseout="this.style.background='var(--jade-light)'">
+        <div style="font-weight: 600; margin-bottom: 3px; color: var(--jade-dark);">⭐ Trung cấp — Phổ biến nhất</div>
+        <div style="font-size: 0.82rem; color: var(--slate);">Có thể giao tiếp nhưng cần cải thiện sự tự nhiên</div>
+      </button>
+      <button onclick="startLevel('advanced')" style="padding: 1rem; border-radius: 12px; border: 2px solid var(--border); background: white; cursor: pointer; text-align: left; transition: all 0.2s; font-family: 'DM Sans', sans-serif;" onmouseover="this.style.borderColor='var(--jade)'; this.style.background='var(--jade-light)'" onmouseout="this.style.borderColor='var(--border)'; this.style.background='white'">
+        <div style="font-weight: 600; margin-bottom: 3px;">🔥 Nâng cao</div>
+        <div style="font-size: 0.82rem; color: var(--slate);">Muốn hoàn thiện để nghe như người bản ngữ</div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Scenarios data
+  const scenarios = {
+    meeting: {
+      prompt: 'Bạn đang tham gia cuộc họp online với team quốc tế. Quản lý của bạn vừa hỏi: <strong>"Can you give us a quick update on your project progress?"</strong>',
+      tip: '💡 Gợi ý: Đề cập đến tiến độ hiện tại, những gì đã hoàn thành, và bước tiếp theo.',
+      error: '❌ "I am doing the project about 70 percent" → "about" sai vị trí<br>✅ "The project is about 70% complete" → Câu chuẩn hơn',
+      intro: 'Tình huống <strong>Họp nhóm</strong>',
+      aiGreet: 'Xin chào! 👋 Chúng ta sẽ luyện tập tình huống <strong>Họp nhóm</strong> hôm nay.\n\nHãy trả lời câu hỏi cập nhật tiến độ dự án bên trái bằng tiếng Anh nhé!'
+    },
+    smalltalk: {
+      prompt: 'Một đồng nghiệp người Úc gặp bạn tại bếp văn phòng và hỏi: <strong>"So, how was your weekend? Did you get up to anything fun?"</strong>',
+      tip: '💡 Gợi ý: Kể một hoạt động cụ thể bạn đã làm, sau đó hỏi lại họ để tiếp tục cuộc trò chuyện.',
+      error: '❌ "I stayed at home and relax" → Thì không nhất quán<br>✅ "I stayed home and relaxed" hoặc "I was relaxing at home"',
+      intro: 'tình huống <strong>Small Talk</strong>',
+      aiGreet: 'Hey there! 😄 Hôm nay chúng ta luyện <strong>Small Talk</strong> — kỹ năng quan trọng để kết nối với đồng nghiệp quốc tế!\n\nHãy trả lời câu hỏi về cuối tuần bên trái nhé.'
+    },
+    interview: {
+      prompt: 'Bạn đang phỏng vấn xin việc. Interviewer hỏi: <strong>"Tell me about yourself and why you\'re interested in this position."</strong>',
+      tip: '💡 Gợi ý: Dùng cấu trúc Present-Past-Future: hiện tại bạn là ai, trước đây bạn đã làm gì, bạn muốn gì trong tương lai.',
+      error: '❌ "I have 3 years experience" → Thiếu mạo từ<br>✅ "I have 3 years of experience" → Cần "of" trước "experience"',
+      intro: 'tình huống <strong>Phỏng vấn</strong>',
+      aiGreet: 'Chào mừng bạn! 🎯 Hôm nay chúng ta luyện tập <strong>Phỏng vấn tiếng Anh</strong>.\n\nTôi là interviewer. Hãy trả lời câu hỏi "Tell me about yourself" bên trái!'
+    },
+    client: {
+      prompt: 'Một khách hàng Singapore hỏi về sản phẩm của công ty bạn: <strong>"Can you walk me through your main services and what sets you apart from competitors?"</strong>',
+      tip: '💡 Gợi ý: Nêu 2-3 điểm mạnh chính, dùng số liệu cụ thể nếu có, và kết bằng câu hỏi để hiểu nhu cầu khách hàng.',
+      error: '❌ "We are better than other company" → Quá chung chung<br>✅ "We specialize in X and have delivered Y results for clients" → Cụ thể và thuyết phục hơn',
+      intro: 'tình huống <strong>Gặp gỡ Khách hàng</strong>',
+      aiGreet: '🌏 Chào! Hôm nay chúng ta luyện tập giao tiếp với <strong>Khách hàng quốc tế</strong>.\n\nHãy trình bày dịch vụ của công ty bạn một cách chuyên nghiệp nhé!'
+    }
+  };
+
+  const feedbackResponses = [
+    {
+      eval: ['Good job!', 'Nice work!', 'Well done!'],
+      tips: [
+        'Your sentence structure is clear and professional. One small suggestion: try adding more specific details or numbers to make your point stronger.',
+        'That sounds natural! To sound even more fluent, try connecting your ideas with phrases like "Additionally..." or "In terms of..."',
+        'Great response! Consider ending with a question or next step to keep the conversation moving forward in a real meeting.'
+      ],
+      tags: [['✓ Rõ ràng', 'tag-good'], ['✓ Đúng ngữ pháp', 'tag-good'], ['⚡ Thêm chi tiết', 'tag-improve']]
+    },
+    {
+      eval: ['That\'s a solid attempt!', 'Good effort!', 'You\'re on the right track!'],
+      tips: [
+        'Your main idea is clear. Try replacing "very" with stronger adjectives — e.g., "significantly improved" instead of "very improved".',
+        'Well communicated! Watch the tense: use present perfect ("We have completed...") for recent actions that affect now.',
+        'Good structure! In English business meetings, it\'s natural to be more direct. Lead with the conclusion, then explain.'
+      ],
+      tags: [['✓ Ý nghĩa rõ', 'tag-good'], ['⚡ Thì động từ', 'tag-improve'], ['⚡ Dùng từ mạnh hơn', 'tag-improve']]
+    }
+  ];
+
+  let currentScenario = 'meeting';
+  let msgCount = 0;
+  let isLoading = false;
+
+  function switchScenario(key, btn) {
+    currentScenario = key;
+    document.querySelectorAll('.scen-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const s = scenarios[key];
+    document.getElementById('promptText').innerHTML = s.prompt;
+    document.getElementById('promptTip').innerHTML = s.tip;
+    document.getElementById('commonError').innerHTML = s.error;
+    resetChat();
+    const msgs = document.getElementById('chatMessages');
+    const aiMsg = createAIMessage(s.aiGreet);
+    msgs.appendChild(aiMsg);
+    scrollChat();
+  }
+
+  function selectScenario(key) {
+    document.getElementById('practice').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => {
+      const btns = document.querySelectorAll('.scen-btn');
+      const map = { meeting: 0, smalltalk: 1, interview: 2, client: 3 };
+      if (map[key] !== undefined) switchScenario(key, btns[map[key]]);
+    }, 600);
+  }
+
+  function createAIMessage(text, withFeedback, tags) {
+    const div = document.createElement('div');
+    div.className = 'msg ai fade-in';
+    div.innerHTML = `<div class="msg-name">AI Coach</div><div class="msg-bubble">${text.replace(/\n/g, '<br>')}</div>`;
+    if (withFeedback && tags) {
+      const fb = document.createElement('div');
+      fb.className = 'feedback-bubble';
+      fb.innerHTML = withFeedback;
+      div.appendChild(fb);
+      const tagRow = document.createElement('div');
+      tagRow.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;';
+      tags.forEach(([t, cls]) => {
+        const span = document.createElement('span');
+        span.className = `feedback-tag ${cls}`;
+        span.textContent = t;
+        tagRow.appendChild(span);
+      });
+      div.appendChild(tagRow);
+    }
+    return div;
+  }
+
+  function createUserMessage(text) {
+    const div = document.createElement('div');
+    div.className = 'msg user fade-in';
+    div.innerHTML = `<div class="msg-name">Bạn</div><div class="msg-bubble">${text}</div>`;
+    return div;
+  }
+
+  function createLoadingMessage() {
+    const div = document.createElement('div');
+    div.className = 'msg ai';
+    div.id = 'loadingMsg';
+    div.innerHTML = `<div class="msg-name">AI Coach</div><div class="msg-bubble"><div class="loading-dots"><span></span><span></span><span></span></div></div>`;
+    return div;
+  }
+
+  function scrollChat() {
+    const msgs = document.getElementById('chatMessages');
+    setTimeout(() => msgs.scrollTop = msgs.scrollHeight, 100);
+  }
+
+  async function sendMessage() {
+    if (isLoading) return;
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if (!text) return;
+
+    const msgs = document.getElementById('chatMessages');
+    msgs.appendChild(createUserMessage(text));
+    input.value = '';
+    msgCount++;
+    scrollChat();
+
+    isLoading = true;
+    msgs.appendChild(createLoadingMessage());
+    scrollChat();
+
+    try {
+      const scenarioContext = scenarios[currentScenario];
+      const systemPrompt = `You are a friendly English speaking coach helping Vietnamese office workers improve their business English. 
+      The current scenario is: ${currentScenario}.
+      The practice situation is: ${scenarioContext.prompt.replace(/<[^>]*>/g, '')}.
+      
+      Your role:
+      1. Give encouraging, specific feedback on their English (grammar, vocabulary, naturalness)
+      2. Point out 1-2 things they did well
+      3. Suggest 1 concrete improvement with an example
+      4. Ask a follow-up question to continue the practice
+      
+      Keep responses concise (3-4 sentences). Be warm and encouraging. Mix Vietnamese and English naturally if helpful for explanation.
+      Format: Start with brief praise, then feedback, then a follow-up question.`;
+
+      const response = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1000,
+          system: systemPrompt,
+          messages: [{ role: 'user', content: text }]
+        })
+      });
+
+      const data = await response.json();
+      const loadingEl = document.getElementById('loadingMsg');
+      if (loadingEl) loadingEl.remove();
+
+      if (data.content && data.content[0]) {
+        const aiText = data.content[0].text;
+        const r = feedbackResponses[Math.floor(Math.random() * feedbackResponses.length)];
+        const tags = r.tags;
+        const aiMsg = createAIMessage(aiText, null, null);
+        const tagRow = document.createElement('div');
+        tagRow.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;';
+        tags.forEach(([t, cls]) => {
+          const span = document.createElement('span');
+          span.className = `feedback-tag ${cls}`;
+          span.textContent = t;
+          tagRow.appendChild(span);
+        });
+        aiMsg.appendChild(tagRow);
+        msgs.appendChild(aiMsg);
+      } else {
+        fallbackResponse(msgs, text);
+      }
+    } catch (e) {
+      const loadingEl = document.getElementById('loadingMsg');
+      if (loadingEl) loadingEl.remove();
+      fallbackResponse(msgs, text);
+    }
+
+    isLoading = false;
+    scrollChat();
+  }
+
+  function fallbackResponse(msgs, userText) {
+    const r = feedbackResponses[msgCount % feedbackResponses.length];
+    const eval_ = r.eval[Math.floor(Math.random() * r.eval.length)];
+    const tip = r.tips[Math.floor(Math.random() * r.tips.length)];
+    const aiMsg = createAIMessage(`${eval_} ${tip}<br><br>Now let's practice the next part — can you continue or expand on what you said?`, null, null);
+    const tagRow = document.createElement('div');
+    tagRow.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;';
+    r.tags.forEach(([t, cls]) => {
+      const span = document.createElement('span');
+      span.className = `feedback-tag ${cls}`;
+      span.textContent = t;
+      tagRow.appendChild(span);
+    });
+    aiMsg.appendChild(tagRow);
+    msgs.appendChild(aiMsg);
+  }
+
+  function handleKey(e) {
+    if (e.key === 'Enter') sendMessage();
+  }
+
+  function resetChat() {
+    document.getElementById('chatMessages').innerHTML = '';
+    msgCount = 0;
+    isLoading = false;
+  }
+
+  function nextScenario() {
+    const keys = Object.keys(scenarios);
+    const idx = keys.indexOf(currentScenario);
+    const next = keys[(idx + 1) % keys.length];
+    const btns = document.querySelectorAll('.scen-btn');
+    switchScenario(next, btns[keys.indexOf(next)]);
+  }
+
+  // Speech recognition
+  let recognition = null;
+  let isRecording = false;
+  function toggleMic() {
+    const btn = document.getElementById('micBtn');
+    if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+      alert('Trình duyệt của bạn không hỗ trợ nhận giọng nói. Hãy thử Chrome!');
+      return;
+    }
+    if (isRecording) {
+      recognition.stop();
+      isRecording = false;
+      btn.classList.remove('recording');
+      btn.innerHTML = '🎤';
+      return;
+    }
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    recognition = new SR();
+    recognition.lang = 'en-US';
+    recognition.onresult = (e) => {
+      document.getElementById('chatInput').value = e.results[0][0].transcript;
+    };
+    recognition.onend = () => {
+      isRecording = false;
+      btn.classList.remove('recording');
+      btn.innerHTML = '🎤';
+    };
+    recognition.start();
+    isRecording = true;
+    btn.classList.add('recording');
+    btn.innerHTML = '⏹';
+  }
+
+  function openModal() {
+    document.getElementById('modalOverlay').classList.add('open');
+  }
+  function closeModal(e) {
+    if (!e || e.target === document.getElementById('modalOverlay') || !e.target) {
+      document.getElementById('modalOverlay').classList.remove('open');
+    }
+  }
+  function startLevel(level) {
+    closeModal();
+    document.getElementById('practice').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Init
+  const msgs = document.getElementById('chatMessages');
+  msgs.appendChild(createAIMessage(scenarios.meeting.aiGreet));
+</script>
+</body>
+</html>
